@@ -1,0 +1,342 @@
+<ng-container >
+  <div class="page-title">
+    <div class="row">
+      <div class="col-sm-6">
+        <h4 class="mb-0"> Add Application</h4>
+      </div>
+      <div class="col-sm-6">
+        <ol class="breadcrumb pt-0 float-left float-sm-right">
+          <li class="breadcrumb-item"><a routerLink="/application"
+              class="defult-color"> Application </a></li>
+          <li class="breadcrumb-item active"> Add Application </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <!-- main body -->
+  <div class="row">
+    <div class="col-xl-12 mb-30">
+      <div class="card card-statistics mb-30">
+        <div class="card-body">
+          <form [formGroup]="applicationForm" (ngSubmit)="onSubmit()" autocomplete="off" novalidate>
+         <h5 class="card-title">Basic Application Info</h5> 
+            <div class="form-row">
+
+              
+              <div class="form-group col-md-3 col-sm-6">
+                <label for="projectname"> Project Name <i class="text-danger">*</i></label>
+                <input type="text" class="form-control" id="projectname" maxlength="50"
+                  placeholder="Enter project name" formControlName="projectname">
+                  <small class="form-text text-danger" *ngIf="submitted && f.projectname.errors">
+                    <ng-container *ngIf="f.projectname.errors.required">
+                      Project name are required.
+                    </ng-container>
+                  </small>                  
+              </div>
+
+              <div class="form-group col-md-3 col-sm-6">
+                <label for="projectleadid"> Application Lead <i class="text-danger">*</i></label>
+                <ngx-select [items]="employee" [placeholder]="Select_ApplicationLead"
+                  class="select-control" optionValueField="id" optionTextField="firstname" id="id"
+                  [allowClear]="true" formControlName="projectleadid">
+                  <ng-template ngx-select-option-selected let-option let-text="text">
+                    <span [innerHtml]="text"></span>
+                    {{' (' + option.data.firstname +' '+ option.data.lastname + ')'}}
+                  </ng-template>
+                  <ng-template ngx-select-option-not-found>
+                    Application Lead not found.
+                  </ng-template>
+                </ngx-select>
+                <small class="form-text text-danger" *ngIf="submitted && f.projectleadid.errors">
+                  <ng-container *ngIf="f.projectleadid.errors.required">
+                    Application lead is required.
+                  </ng-container>
+                </small>
+              </div>
+
+              <div class="form-group col-md-3 col-sm-6">
+                <label for="departmentid"> Department Name <i class="text-danger">*</i></label>
+                <ngx-select [items]="departments" [placeholder]="Select_department"
+                  class="select-control" optionValueField="id" optionTextField="name" id="id"
+                  [allowClear]="true" formControlName="departmentid">
+
+                  <ng-template ngx-select-option-selected let-option let-text="text">
+                    <span [innerHtml]="text"></span>
+                    {{' (' + option.data.name + ')'}}
+                  </ng-template>
+
+                  <ng-template ngx-select-option-not-found>
+                   Department not found.
+                  </ng-template>
+                </ngx-select>
+                <small class="form-text text-danger" *ngIf="submitted && f.departmentid.errors">
+                  <ng-container *ngIf="f.departmentid.errors.required">
+                    Department is required.
+                  </ng-container>
+                </small>
+              </div>
+
+              <div class="form-group col-md-3 col-sm-6">
+                <label for="opportunityid"> Opportunity Name <i class="text-danger">*</i></label>
+                <ngx-select [items]="opportunitys" [placeholder]="Select_opportunity"
+                  class="select-control" optionValueField="id" optionTextField="name" id="id"
+                  [allowClear]="true" formControlName="opportunityid">
+
+                  <ng-template ngx-select-option-selected let-option let-text="text">
+                    <span [innerHtml]="text"></span>
+                    {{' (' + option.data.name + ')'}}
+                  </ng-template>
+
+                  <ng-template ngx-select-option-not-found>
+                   Opportunity name not found.
+                  </ng-template>
+                </ngx-select>
+                <small class="form-text text-danger" *ngIf="submitted && f.opportunityid.errors">
+                  <ng-container *ngIf="f.opportunityid.errors.required">
+                    Opportunity name is required.
+                  </ng-container>
+                </small>
+              </div>
+
+              
+              <div class="form-group col-md-3 col-sm-6">
+                <label for="quoteid"> Quote Name  <i class="text-danger">*</i></label>
+                <ngx-select [items]="quotes" [placeholder]="Select_quote"
+                  class="select-control" optionValueField="id" optionTextField="quotename" id="id"
+                  [allowClear]="true" formControlName="quoteid">                
+                  <ng-template ngx-select-option-not-found>
+                   Quote name not found.
+                  </ng-template>
+                </ngx-select>
+                <small class="form-text text-danger" *ngIf="submitted && f.quoteid.errors">
+                  <ng-container *ngIf="f.quoteid.errors.required">
+                    Quote name is required.
+                  </ng-container>
+                </small>
+              </div>
+
+              <div class="form-group col-md-3 col-sm-6">
+                <label for="serviceid"> Service  <i class="text-danger">*</i></label>
+                <ngx-select [items]="services" [placeholder]="Select_service"
+                  class="select-control" optionValueField="id" optionTextField="servicename" id="id"
+                  [allowClear]="true" formControlName="serviceid">
+
+                 <ng-template ngx-select-option-not-found>
+                   Service not found.
+                  </ng-template>
+                </ngx-select>
+                <small class="form-text text-danger" *ngIf="submitted && f.serviceid.errors">
+                  <ng-container *ngIf="f.serviceid.errors.required">
+                    Service is required.
+                  </ng-container>
+                </small>
+              </div>
+
+              <div class="form-group col-md-3 col-sm-6">
+                <label for="stageid"> Stage <i class="text-danger">*</i></label>
+                <ngx-select [items]="stages" [placeholder]="Select_stage"
+                  class="select-control" optionValueField="id" optionTextField="stage" id="id"
+                  [allowClear]="true" formControlName="stageid">
+
+                 <ng-template ngx-select-option-not-found>
+                   Stage  not found.
+                  </ng-template>
+                </ngx-select>
+                <small class="form-text text-danger" *ngIf="submitted && f.stageid.errors">
+                  <ng-container *ngIf="f.stageid.errors.required">
+                    Stage is required.
+                  </ng-container>
+                </small>
+              </div>
+
+              <div class="form-group col-md-3 col-sm-6">
+                <label for="statusid"> Status <i class="text-danger">*</i></label>
+                <ngx-select [items]="status" [placeholder]="Select_status"
+                  class="select-control" optionValueField="id" optionTextField="name" id="id"
+                  [allowClear]="true" formControlName="statusid">
+                  <ng-template ngx-select-option-not-found>
+                   Status not found.
+                  </ng-template>
+                </ngx-select>
+                <small class="form-text text-danger" *ngIf="submitted && f.statusid.errors">
+                  <ng-container *ngIf="f.statusid.errors.required">
+                    Status is required.
+                  </ng-container>
+                </small>
+              </div>
+
+              <div class="form-group col-md-3 col-sm-6">
+                <label for="freightcharges"> Freight Charges </label>
+                <input type="number" class="form-control" id="freightcharges" maxlength="50"
+                  placeholder="Enter freight charges" formControlName="freightcharges">
+              </div>
+
+              <div class="form-group col-md-3 col-sm-6">
+                <label for="tax"> Tax (GST) amount </label>
+                <input type="number" class="form-control" id="tax" maxlength="50"
+                  placeholder="Enter tax" formControlName="tax">
+              </div>
+
+              
+              <div class="form-group col-md-3 col-sm-6">
+                <label for="totalcost"> Total Cost </label>
+                <input type="text" class="form-control" id="totalcost" maxlength="50"
+                  placeholder="Enter total cost" formControlName="totalcost">
+              </div>
+
+              <div class="form-group col-md-3 col-sm-6">
+                <label for="approvedcost"> Approved Cost </label>
+                <input type="number" class="form-control" id="approvedcost" maxlength="50"
+                  placeholder="Enter approved cost" formControlName="approvedcost">
+              </div>
+
+              <div class="form-group col-md-3 col-sm-6">
+                <label for="type"> Application Type <i class="text-danger">*</i></label>
+                <select class="form-control" id="type" formControlName="type">
+                  <option>Select Application Type</option>
+                  <ng-container *ngFor="let item of masterdata.enquirytype">
+                    <option [value]="item">{{item}}</option>
+                  </ng-container>
+                </select>
+              </div>     
+
+              <div class="form-group col-md-3 col-sm-6">
+                <label for="projecthealth"> Project Health <i class="text-danger">*</i></label>
+                <select class="form-control" id="projecthealth" formControlName="projecthealth">
+                  <option>Select Project Health</option>
+                  <ng-container *ngFor="let item of masterdata.projecthealth">
+                    <option [value]="item">{{item}}</option>
+                  </ng-container>
+                </select>
+              </div>
+                         
+
+              <div class="form-group col-md-3 col-sm-6">
+                <label for="additionaldetails"> Additional Details </label>
+                <input type="text" class="form-control" id="additionaldetails" maxlength="50"
+                  placeholder="Enter additional details" formControlName="additionaldetails">
+              </div>
+
+
+
+              <div class="form-group col-md-3 col-sm-6">
+                <label for="percentagecompleted"> Percentage Completed <i class="text-danger">*</i></label>
+                <input type="number" class="form-control" id="percentagecompleted" maxlength="50"
+                  placeholder="Enter percentage completed" formControlName="percentagecompleted">
+                <small class="form-text text-danger" *ngIf="submitted && f.percentagecompleted.errors">
+                  <ng-container *ngIf="f.percentagecompleted.errors.required">
+                    Percentage Completed are required.
+                  </ng-container>
+                </small>
+              </div>
+
+
+              <div class="form-group col-md-3 col-sm-6">
+                <label for="completiondate"> Completion Date </label>
+                <div class="input-group">
+                  <input class="form-control" placeholder="Select completion Date" id="completiondate" [readonly]="true"
+                    bsDatepicker #dob="bsDatepicker" formControlName="completiondate"
+                    [bsConfig]="{ dateInputFormat: datepickerFormat, showWeekNumbers: flse}">
+                  <div class="input-group-append">
+                    <button class="btn btn-secondary" (click)="dob.toggle();" type="button">
+                      <i class="f f-calendar"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+ 
+              <div class="form-group col-md-3 col-sm-6">
+                <div class="form-group">
+                  <br><br>
+                  <label for="file"> Upload Document 1 &nbsp;</label> 
+                  <input type="file"
+                         id="attachment1"
+                         (change)="handleFileInput1($event.target.files)">
+                </div>
+              </div>
+  
+              <div class="form-group col-md-3 col-sm-6">
+                <div class="form-group">
+                  <br><br>
+                  <label for="file"> Upload Document 2 &nbsp;</label> 
+                  <input type="file"
+                         id="attachment2"
+                         (change)="handleFileInput2($event.target.files)">
+                </div>
+              </div>
+
+              <div class="form-group col-md-3 col-sm-6">
+                <div class="form-group">
+                  <br><br>
+                  <label for="file"> Upload Document 3 &nbsp;</label> 
+                  <input type="file"
+                         id="attachment3"
+                         (change)="handleFileInput3($event.target.files)">
+                </div>
+              </div>
+
+
+
+
+            </div>
+             
+        <!--    </div>  -->
+
+              <div class="form-row">
+                <div class="form-group col-md-12">
+
+                  
+                  <button type="submit"
+                    class="button black x-small float-right">SAVE</button>
+                  <button class="button gray x-small float-right"
+                    (click)="onReset()">CLEAR</button>
+             <!--       <button class="button gray x-small float-right"
+                  (click)="onQuoteCode()">Quote Code ({{QuoteCode}})</button> -->
+
+                  <a class="nav-link" (click)="onQuoteCode()" style="color:green" ><i
+                    class="fa fa-backward"> <b>&nbsp;Quote Code ({{QuoteCode}}) </b></i></a>
+                
+                  </div>
+                </div>
+              </form>
+            </div>
+
+    
+          <app-model class="modal fade" id="addapplicationerrormsgbox" tabindex="-1" role="dialog"
+            aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <button type="button" class="close" data-dismiss="modal" aria-label="Close"
+                    (click)="closeModal('addapplicationerrormsgbox')">
+                    <span aria-hidden="true"><i class="ti-close"></i></span>
+                  </button>
+                </div>
+                <div class="modal-body">
+                  <div class="col-sm-12 col-md-12 mb-20">
+                    <div class="clearfix">
+                      <div class="icon-box">
+                        <h4 class="text-danger">
+                          <i class="fa fa-times-circle-o highlight-icon" aria-hidden="true"></i>
+                        </h4>
+                      </div>
+                    </div>
+                  </div>
+                  <h4 class="card-text text-dark text-center mb-15">
+                    Invalid form data. Please enter valid data.
+                  </h4>
+                </div>
+                <div class="modal-footer">
+                  <div class="col-md-12 text-center">
+                    <button type="button" class="button gray x-small" data-dismiss="modal"
+                      (click)="closeModal('addapplicationerrormsgbox')"> CLOSE</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </app-model>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+  
